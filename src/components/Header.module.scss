@@ -1,0 +1,76 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.header {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.brandTitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #e11d48; // Rosa vivo característico da marca Katita Lanches
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.statusBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: inline-block;
+  @include smooth-transition;
+
+  &.open {
+    background-color: #0d9488; // Verde azulado sutil
+    box-shadow: 0 0 8px rgba(13, 148, 136, 0.3);
+  }
+
+  &.closed {
+    background-color: #64748b;
+  }
+}
+
+.deliveryText {
+  font-size: 0.78rem;
+  color: #64748b; // Azul escuro acinzentado discreto para informações secundárias
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.cartButton {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background-color: #f1f5f9; // Fundo cinza neutro leve
+  border-radius: 50%;
+  color: #0f172a; // Ícone em tom escuro contrastando perfeitamente com a barra superior
+  @include flex-center;
+  @include smooth-transition;
+
+  &:hover {
+    background-color: #e11d48; // Troca para rosa interativo
+    color: #ffffff;
+    transform: scale(1.05);
+  }
+}
+
+.cartIcon {
+  font-size: 1.35rem;
+}
+
+.badgeNotification {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 0.68rem;
+  padding: 4px 6px;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+}

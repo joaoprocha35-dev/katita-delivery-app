@@ -1,0 +1,120 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.navContainer {
+  width: 100%;
+  position: relative;
+  background: transparent;
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  // Gradiente ultra transparente focado apenas nas quinas físicas do viewport
+  &::before, &::after {
+    content: "";
+    height: 100%;
+    position: absolute;
+    width: 30px; // Reduzido para dar o máximo de área transparente visível
+    z-index: 10;
+    pointer-events: none;
+    top: 0;
+  }
+  &::before { 
+    left: 0; 
+    background: linear-gradient(to right, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
+  }
+  &::after { 
+    right: 0; 
+    background: linear-gradient(to left, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
+  }
+}
+
+.swiperContainer {
+  width: 100%;
+  padding: 0.75rem 1.25rem !important;
+
+  // Hack de CSS Sênior: Força o Swiper a deslizar sem soluços ou trancos de transição
+  :global(.swiper-wrapper) {
+    transition-timing-function: linear !important;
+  }
+}
+
+.swiperSlideItem {
+  width: auto !important;
+}
+
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  
+  // Ajuste milimétrico para evitar quebras ou textos engolidos
+  width: 86px;
+  height: 94px;
+  
+  padding: 0.6rem 0.4rem;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Estado Selecionado: Rosa Katita Dinâmico com elevação tridimensional
+  &.active {
+    background: #e11d48 !important; 
+    border-color: #e11d48 !important;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(225, 29, 72, 0.35);
+
+    .iconContainer {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .categoryLabel {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+  }
+
+  &:hover:not(.active) {
+    transform: translateY(-3px);
+    border-color: #e11d48;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.iconContainer {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border: 2px solid #f1f5f9;
+  transition: border-color 0.2s ease;
+}
+
+.categoryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.categoryLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f172a; // Cor escura legível sobre o card branco
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}

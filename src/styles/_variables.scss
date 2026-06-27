@@ -1,0 +1,16 @@
+// Cores Customizadas da Katita Lanches
+$pink-katita: #ff1493 !default;    // Rosa dos botões e destaques principais
+$cyan-katita: #00b4d8 !default;    // Ciano dos preços e sublinhados
+$bg-gradient-start: #e0f7fa !default; // Fundo azul claro degradê
+$bg-gradient-end: #ffffff !default;
+
+// Sobrescrevendo o padrão do Framework Bootstrap
+$primary: $pink-katita !default;
+$info: $cyan-katita !default;
+$body-bg: #f8f9fa !default;
+$body-color: #2b2d42 !default;
+
+// Arredondamentos e Elementos Visuais (Seguindo o design do app)
+$border-radius: 1.25rem !default;
+$border-radius-sm: 0.5rem !default;
+$border-radius-lg: 2rem !default;

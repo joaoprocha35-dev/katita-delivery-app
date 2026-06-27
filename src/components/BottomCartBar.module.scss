@@ -1,0 +1,152 @@
+@use "sass:color";
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.barWrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 95px; // Cobre perfeitamente as quinas físicas do dispositivo mobile
+  // Fusão total com o fundo azul institucional, eliminando faixas brancas
+  background: linear-gradient(to top, #24a1b5 80%, rgba(36, 161, 181, 0.8) 45%, rgba(36, 161, 181, 0) 100%);
+  z-index: 1040;
+  padding-bottom: calc(5px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  @include flex-center;
+}
+
+.cartBarButton {
+  width: 100%;
+  max-width: 500px;
+  height: 56px;
+  background-color: #ffffff; // Card em branco puro para contraste premium sobre o azul
+  color: #24a1b5;
+  border-radius: 50px;
+  padding: 0 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  outline: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(36, 161, 181, 0.2);
+  // Flutuação contínua e suave para atrair o clique de conversão
+  animation: bounceInUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), floating 3s infinite ease-in-out 0.5s;
+  @include smooth-transition;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18), 0 6px 14px rgba(36, 161, 181, 0.25);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.99);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// Container do ícone que agrupa a sacola e a bolinha flutuante
+.bagIconContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(225, 29, 72, 0.1); // Leve tom do Rosa/Vermelho de fundo
+  border-radius: 12px;
+  will-change: transform;
+}
+
+.bagIcon {
+  font-size: 1.25rem;
+  color: #e11d48; // Cor vibrante na sacola de compras
+}
+
+// Bolinha indicadora refinada posicionada no canto superior direito da sacola
+.countBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background-color: #e11d48; 
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  border: 2px solid #ffffff; // Borda branca de isolamento para design limpo
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  @include flex-center;
+}
+
+.barText {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a; // Escuro e legível
+  letter-spacing: -0.2px;
+}
+
+.barPrice {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #059669; // Verde monetário de conversão
+  background: rgba(5, 150, 105, 0.06);
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+}
+
+.arrowWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: rgba(36, 161, 181, 0.08);
+  border-radius: 50%;
+}
+
+.arrowIcon {
+  font-size: 0.8rem;
+  color: #24a1b5;
+  animation: slideLeftRight 1.5s infinite ease-in-out;
+}
+
+// --- MICRO-INTERAÇÕES E ANIMAÇÕES ---
+
+// Animação disparada quando um item entra no carrinho (efeito elástico na sacola)
+.bump {
+  animation: bagPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.5) forwards;
+}
+
+@keyframes bagPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideLeftRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes bounceInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floating {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}

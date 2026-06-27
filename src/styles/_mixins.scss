@@ -1,0 +1,20 @@
+// Centralização rápida com Flexbox
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Efeito de vidro fosco (Glassmorphism) para os fundos do cardápio e modais
+@mixin glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 180, 216, 0.08);
+}
+
+// Suavização de efeitos hover e cliques
+@mixin smooth-transition {
+  transition: all 0.25s ease-in-out;
+}

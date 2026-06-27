@@ -1,0 +1,116 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.cardContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fffaf4; 
+  border: 2px solid #e2dcd5;
+  border-radius: 24px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.04);
+  }
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.imageWrapper {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.infoWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 2.5rem; 
+}
+
+.productName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.productDescription {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.productPrice {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #166534; 
+  margin-top: 0.2rem;
+}
+
+.addButton {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #24a1b5;
+  color: #24a1b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+
+  &:hover {
+    background-color: #24a1b5;
+    color: #ffffff;
+    transform: scale(1.05);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cardContainer {
+    padding: 0.75rem;
+  }
+  .imageWrapper {
+    width: 72px;
+    height: 72px;
+  }
+}

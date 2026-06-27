@@ -1,0 +1,148 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.popularContainer {
+  width: 100%;
+  padding: 0.5rem 0 1rem;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+
+  // Gradiente ultra transparente focado apenas nas quinas físicas do viewport
+  &::before, &::after {
+    content: "";
+    height: 100%;
+    position: absolute;
+    width: 30px; // Reduzido para dar o máximo de área transparente visível
+    z-index: 10;
+    pointer-events: none;
+    top: 0;
+  }
+  &::before { 
+    left: 0; 
+    background: linear-gradient(to right, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
+  }
+  &::after { 
+    right: 0; 
+    background: linear-gradient(to left, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
+  }
+}
+
+.sectionTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff; // Texto branco para contraste perfeito no topo azul
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0.8rem;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .fireIcon {
+    color: #ffe600; // Amarelo fogo brilhante para destacar perfeitamente sobre o fundo azul
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+}
+
+.swiperContainer {
+  width: 100%;
+  padding: 0.5rem 1.25rem 1.25rem !important;
+
+  // Garante a transição linear contínua idêntica às categorias
+  :global(.swiper-wrapper) {
+    transition-timing-function: linear !important;
+  }
+}
+
+.swiperSlideItem {
+  width: auto !important;
+}
+
+.popularCard {
+  width: 155px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #e11d48;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+
+    .prodName {
+      color: #e11d48; // Transiciona para o rosa nos detalhes de interação
+    }
+  }
+}
+
+.imageBadgeWrapper {
+  width: 100%;
+  height: 105px;
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.productImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+
+  .popularCard:hover & {
+    transform: scale(1.08);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 50px;
+  z-index: 2;
+  letter-spacing: 0.2px;
+}
+
+.infoBlock {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.prodName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f172a; // Cor escura legível dentro do card branco
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.prodPrice {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #059669; // Esmeralda profissional para destacar o valor monetário
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}

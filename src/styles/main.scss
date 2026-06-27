@@ -1,0 +1,26 @@
+// 1. Carrega as variáveis customizadas e estende o Bootstrap antes de sua compilação
+@use "variables" as *;
+
+// 2. Importa o framework Bootstrap usando o sistema de módulos moderno
+@use "bootstrap/scss/bootstrap";
+
+// 3. Torna os mixins reutilizáveis disponíveis globalmente (opcional se usar local nos módulos)
+@use "mixins" as *;
+
+// 4. Aplica as regras de reset global da aplicação
+@use "reset";
+
+// Estilizações customizadas globais de scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #00b4d8; // Cor Ciano Katita definida em suas variáveis
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1493; // Cor Rosa Katita definida em suas variáveis
+}

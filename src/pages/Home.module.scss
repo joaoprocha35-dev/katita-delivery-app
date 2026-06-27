@@ -1,0 +1,131 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+// Garante o fundo azul absoluto sem nenhuma fresta ou linha vazando do HTML/Body raiz
+:global {
+  body, html, #root {
+    background-color: #24a1b5 !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden; // Elimina qualquer barra de rolagem fantasma lateral
+  }
+}
+
+.homeContainer {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #24a1b5; 
+  overflow-x: hidden; // Trava o viewport para esconder linhas de sub-pixels nas bordas
+}
+
+.particleContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  top: -50px;
+  color: #4a2c11; // Formatos dos lanches caindo
+  width: 36px;
+  height: 36px;
+  animation: falling linear infinite;
+  will-change: transform;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0.5px 0.5px 0px rgba(0, 0, 0, 0.5)); 
+  }
+}
+
+.topSection {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 1.5rem;
+}
+
+.searchSection {
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+.welcomeTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  margin: 0;
+}
+
+.navWrapper {
+  margin-top: 1rem;
+}
+
+// CORREÇÃO: background-color azul explícito e margem de segurança para engolir as linhas brancas laterais
+.menuSection {
+  position: relative;
+  z-index: 2;
+  background-color: #24a1b5; // Força a cor idêntica ao fundo principal
+  padding: 1.75rem 0 8rem; 
+  min-height: 60vh;
+  width: 101%; // Cresce 1% para as bordas ultrapassarem a tela milimetricamente
+  margin-left: -0.5%; // Centraliza o excesso gerado acima, eliminando as linhas brancas
+}
+
+.sectionTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 1.25rem 0;
+  position: relative;
+  padding-left: 0.75rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background-color: #e11d48;
+    border-radius: 4px;
+  }
+}
+
+.emptySearch {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  color: #ffffff;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55; 
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
