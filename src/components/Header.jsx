@@ -29,18 +29,21 @@ function Header() {
     <header className={`${styles.header} navbar sticky-top navbar-light shadow-sm px-3 px-md-4`}>
       <div className="container-fluid d-flex justify-content-between align-items-center">
         
-        {/* Lado Esquerdo: Identificação da Marca e Status de Funcionamento */}
+        {/* Lado Esquerdo: Nova Estrutura de Logotipo Identidade Visual Katita */}
         <Link to="/" className="d-flex flex-column text-decoration-none">
-          <span className={styles.brandTitle}>Katita Lanches</span>
-          <div className="d-flex align-items-center mt-0.5">
+          <div className={styles.logoWrapper}>
+            <span className={styles.brandTitleMain}>Katita</span>
+            <span className={styles.brandTitleSub}>Lanches e Porções</span>
+          </div>
+          
+          <div className="d-flex align-items-center mt-1">
             <span className={`${styles.statusBadge} ${isOpen ? styles.open : styles.closed}`}>
               {isOpen ? 'Aberto' : 'Fechado'}
             </span>
-            <span className={styles.deliveryText}>• 40-60 min</span>
           </div>
         </Link>
 
-        {/* Lado Direito: Botão Flutuante do Carrinho */}
+        {/* Lado Direito: Botão Flutuante do Carrinho Adaptado ao Modo Escuro */}
         <Link to="/sacola" className={styles.cartButton} aria-label="Ver sacola de compras">
           <RiShoppingBag3Line className={styles.cartIcon} />
           {cartCount > 0 && (

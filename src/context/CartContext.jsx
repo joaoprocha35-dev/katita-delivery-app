@@ -51,10 +51,15 @@ export function CartProvider({ children }) {
     localStorage.removeItem('katita_cart');
   };
 
+  // --- LÓGICA DE CONTAGEM ADICIONADA AQUI ---
+  // Soma a quantidade total de todos os itens guardados na sacola
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  
   const cartSubtotal = cartItems.reduce((sum, item) => sum + item.singleTotal * item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cartItems, cartSubtotal, addToCart, updateQuantity, removeFromCart, clearCart }}>
+    // cartCount incluído no value para a barra de compras conseguir capturar o número
+    <CartContext.Provider value={{ cartItems, cartCount, cartSubtotal, addToCart, updateQuantity, removeFromCart, clearCart }}>
       {children}
     </CartContext.Provider>
   );

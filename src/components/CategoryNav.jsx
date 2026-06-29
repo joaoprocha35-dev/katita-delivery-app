@@ -1,6 +1,5 @@
 import React from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, FreeMode } from 'swiper/modules';
+import styles from './CategoryNav.module.scss';
 
 // Importações com os nomes exatos dos arquivos da sua pasta assets/images
 import imgBurgers from '../assets/images/lanche.jpg';
@@ -13,13 +12,9 @@ import imgOmeletes from '../assets/images/lanche.jpg';
 import imgBebidas from '../assets/images/coca.jpg'; 
 import imgShakes from '../assets/images/shake-tradicional.jpg';
 
-// Importa os estilos padrões do Swiper
-import 'swiper/css';
-import 'swiper/css/free-mode';
-import styles from './CategoryNav.module.scss';
-
-// Lista mapeada com as imagens locais corretas do seu projeto
+// Lista mapeada ajustada para exatamente 10 itens (Grid perfeito de 5 em cima e 5 embaixo)
 const categoriasMestras = [
+  { id: 'todos', label: 'Início', image: imgBurgers }, // Categoria base para abrir o grid perfeitamente
   { id: 'burgers', label: 'Burgers', image: imgBurgers },
   { id: 'dogs', label: 'Hot Dogs', image: imgDogs },
   { id: 'frangos', label: 'Frango', image: imgFrango },
@@ -34,45 +29,28 @@ const categoriasMestras = [
 function CategoryNav({ activeCategory, setActiveCategory }) {
   return (
     <div className={styles.navContainer}>
-      <Swiper
-        modules={[Autoplay, FreeMode]}
-        slidesPerView="auto"
-        spaceBetween={14}
-        loop={true}
-        freeMode={{
-          enabled: true,
-          momentum: false,
-        }}
-        autoplay={{
-          delay: 0,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true
-        }}
-        speed={3500}
-        className={styles.swiperContainer}
-      >
+      <div className={styles.categoryGrid}>
         {categoriasMestras.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
-            <SwiperSlide key={cat.id} className={styles.swiperSlideItem}>
-              <button
-                type="button"
-                className={`${styles.categoryCard} ${isActive ? styles.active : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                <div className={styles.iconContainer}>
-                  <img 
-                    src={cat.image} 
-                    alt={cat.label} 
-                    className={styles.categoryImage} 
-                  />
-                </div>
-                <span className={styles.categoryLabel}>{cat.label}</span>
-              </button>
-            </SwiperSlide>
+            <button
+              key={cat.id}
+              type="button"
+              className={`${styles.categoryCard} ${isActive ? styles.active : ''}`}
+              onClick={() => setActiveCategory(cat.id)}
+            >
+              <div className={styles.iconContainer}>
+                <img 
+                  src={cat.image} 
+                  alt={cat.label} 
+                  className={styles.categoryImage} 
+                />
+              </div>
+              <span className={styles.categoryLabel}>{cat.label}</span>
+            </button>
           );
         })}
-      </Swiper>
+      </div>
     </div>
   );
 }

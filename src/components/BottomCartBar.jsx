@@ -18,6 +18,7 @@ function BottomCartBar() {
     return () => clearTimeout(timer);
   }, [cartCount]);
 
+  // Se o carrinho estiver vazio ou se o usuário já estiver na página da sacola, a barra some
   if (cartCount === 0 || location.pathname === '/sacola') {
     return null;
   }
@@ -39,10 +40,11 @@ function BottomCartBar() {
           onClick={() => navigate('/sacola')}
           aria-label="Ver minha sacola de compras"
         >
-          {/* Lado Esquerdo: Ícone União Sacola + Badge e Texto */}
+          {/* Lado Esquerdo: Ícone União Sacola + Contador Numérico Dinâmico */}
           <div className="d-flex align-items-center gap-3">
             <div className={`${styles.bagIconContainer} ${isBumping ? styles.bump : ''}`}>
               <FaShoppingBag className={styles.bagIcon} />
+              {/* O contador agora fica exatamente dentro da bolinha vermelha */}
               <div className={styles.countBadge}>
                 {cartCount}
               </div>

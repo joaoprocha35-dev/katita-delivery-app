@@ -39,7 +39,7 @@ function Cart() {
   }, [formData]);
 
   const WHATSAPP_NUMBER = "5514991477471";
-  const DELIVERY_FEE = deliveryType === 'delivery' ? 5.00 : 0.00;
+  const DELIVERY_FEE = deliveryType === 'delivery' ? 7.00 : 0.00;
   const totalGeneral = cartSubtotal + DELIVERY_FEE;
 
   const formatCurrency = (value) => {

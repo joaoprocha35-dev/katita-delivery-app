@@ -3,45 +3,18 @@
 
 .navContainer {
   width: 100%;
-  position: relative;
   background: transparent;
-  padding: 0.5rem 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-
-  // Gradiente ultra transparente focado apenas nas quinas físicas do viewport
-  &::before, &::after {
-    content: "";
-    height: 100%;
-    position: absolute;
-    width: 30px; // Reduzido para dar o máximo de área transparente visível
-    z-index: 10;
-    pointer-events: none;
-    top: 0;
-  }
-  &::before { 
-    left: 0; 
-    background: linear-gradient(to right, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
-  }
-  &::after { 
-    right: 0; 
-    background: linear-gradient(to left, #24a1b5 0%, rgba(36, 161, 181, 0.4) 40%, rgba(36, 161, 181, 0) 100%); 
-  }
+  padding: 0.75rem 1rem; // Margem nas laterais para não colar na borda da tela
 }
 
-.swiperContainer {
+.categoryGrid {
   width: 100%;
-  padding: 0.75rem 1.25rem !important;
-
-  // Hack de CSS Sênior: Força o Swiper a deslizar sem soluços ou trancos de transição
-  :global(.swiper-wrapper) {
-    transition-timing-function: linear !important;
-  }
-}
-
-.swiperSlideItem {
-  width: auto !important;
+  display: grid;
+  // Cria exatamente 5 colunas de tamanhos rigorosamente iguais
+  grid-template-columns: repeat(5, 1fr); 
+  // Espaçamento: 12px vertical (entre as linhas) e 8px horizontal (entre os cards)
+  gap: 0.75rem 0.5rem; 
+  justify-items: center;
 }
 
 .categoryCard {
@@ -49,29 +22,26 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   
-  // Ajuste milimétrico para evitar quebras ou textos engolidos
-  width: 86px;
-  height: 94px;
-  
-  padding: 0.6rem 0.4rem;
-  border-radius: 20px;
+  width: 100%; // Ocupa a largura total da coluna do Grid de forma responsiva
+  padding: 0.6rem 0.25rem;
+  border-radius: 16px;
   background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   cursor: pointer;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
-  // Estado Selecionado: Rosa Katita Dinâmico com elevação tridimensional
+  // Estado Selecionado: Rosa Katita com elevação limpa
   &.active {
     background: #e11d48 !important; 
     border-color: #e11d48 !important;
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(225, 29, 72, 0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
 
     .iconContainer {
-      border-color: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .categoryLabel {
@@ -81,15 +51,15 @@
   }
 
   &:hover:not(.active) {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: #e11d48;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
   }
 }
 
 .iconContainer {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   overflow: hidden;
   display: flex;
@@ -108,13 +78,13 @@
 
 .categoryLabel {
   font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.7rem; // Reduzido milimetricamente para o texto não quebrar em celulares menores
   font-weight: 600;
-  color: #0f172a; // Cor escura legível sobre o card branco
+  color: #0f172a; 
   text-align: center;
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis; // Se o texto for muito grande (ex: "Hot Dogs"), bota "..." e não quebra a linha
   transition: color 0.2s ease;
 }
