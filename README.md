@@ -29,7 +29,3 @@ Este ecossistema foi construído utilizando as melhores tecnologias do mercado p
 ## 📦 Como Executar o Projeto Localmente
 
 Certifique-se de ter o [Node.js](https://nodejs.org/) instalado em sua máquina.
-
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/SEU_USUARIO/katita-lanches.git](https://github.com/SEU_USUARIO/katita-lanches.git)
