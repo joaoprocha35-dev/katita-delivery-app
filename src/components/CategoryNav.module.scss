@@ -35,10 +35,10 @@
 
   // Estado Selecionado: Rosa Katita com elevação limpa
   &.active {
-    background: #e11d48 !important; 
-    border-color: #e11d48 !important;
+    background: #f102bd !important; 
+    border-color: #fcfcfc !important;
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
+    box-shadow: 0 8px 20px rgba(245, 112, 189, 0.3);
 
     .iconContainer {
       border-color: rgba(255, 255, 255, 0.3);
@@ -52,7 +52,7 @@
 
   &:hover:not(.active) {
     transform: translateY(-2px);
-    border-color: #e11d48;
+    border-color: #48ff00;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
   }
 }
@@ -87,4 +87,24 @@
   overflow: hidden;
   text-overflow: ellipsis; // Se o texto for muito grande (ex: "Hot Dogs"), bota "..." e não quebra a linha
   transition: color 0.2s ease;
+}
+.categoryCard {
+  /* ... (Mantenha todos os seus estilos anteriores aqui) ... */
+  
+  // 👇 ADICIONE ESTAS 3 LINHAS PARA A CASCATA FUNCIONAR:
+  opacity: 0; // Inicia invisível para a animação fazer sentido
+  animation: cascadeEntrance 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--cascade-delay, 0s); // Recebe o tempo vindo do JSX
+}
+
+// 👇 ADICIONE A ANIMAÇÃO NO FINAL DO ARQUIVO SCSS
+@keyframes cascadeEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(25px) scale(0.9); // Começa mais baixo e ligeiramente menor
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1); // Encaixa no lugar perfeito
+  }
 }

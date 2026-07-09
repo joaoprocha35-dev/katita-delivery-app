@@ -8,11 +8,19 @@ function Cart() {
   const { cartItems, cartSubtotal, updateQuantity, removeFromCart, clearCart } = useCart();
   const navigate = useNavigate();
 
+  // Estado para controlar a exibição do modal de sucesso
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  // 👇 CORREÇÃO DO SCROLL: Garante que a tela sempre carregue lá no topo!
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Define se o cliente quer receber em casa ('delivery') ou retirar no local ('pickup')
   const [deliveryType, setDeliveryType] = useState(() => {
     return localStorage.getItem('katita_delivery_type') || 'delivery';
   });
-  
+
   // Salva o tipo de entrega no localStorage sempre que mudar
   useEffect(() => {
     localStorage.setItem('katita_delivery_type', deliveryType);
@@ -38,7 +46,7 @@ function Cart() {
     localStorage.setItem('katita_form_data', JSON.stringify(formData));
   }, [formData]);
 
-  const WHATSAPP_NUMBER = "5514991477471";
+  const WHATSAPP_NUMBER = "5514998813787"; // Establishamento WhatsApp
   const DELIVERY_FEE = deliveryType === 'delivery' ? 7.00 : 0.00;
   const totalGeneral = cartSubtotal + DELIVERY_FEE;
 
@@ -70,7 +78,7 @@ function Cart() {
     });
 
     message += `----------------------------------\n`;
-    
+
     if (deliveryType === 'delivery') {
       message += `*🛵 TIPO: Entrega*\n`;
       message += `*📍 ENDEREÇO:* ${formData.address}, Nº ${formData.number}\n`;
@@ -99,7 +107,9 @@ function Cart() {
     localStorage.removeItem('katita_delivery_type');
 
     window.open(whatsappUrl, '_blank');
-    navigate('/');
+
+    // Dispara a exibição do Modal em vez de mudar de página instantaneamente
+    setShowSuccessModal(true);
   };
 
   // Validador dinâmico de campos preenchidos
@@ -109,7 +119,8 @@ function Cart() {
     return false;
   };
 
-  if (cartItems.length === 0) {
+  // Ajustado o guardrail: se a sacola esvaziar pelo clearCart(), mas o modal estiver aberto, ele não bloqueia a renderização
+  if (cartItems.length === 0 && !showSuccessModal) {
     return (
       <div className={styles.cartContainer}>
         <div className={styles.emptyCart}>
@@ -261,12 +272,38 @@ function Cart() {
           <button type="submit" className={styles.submitOrderBtn} disabled={isFormInvalid()}>
             <FaWhatsapp /> Enviar Pedido para o WhatsApp
           </button>
-          
+
           <button type="button" className={styles.backToMenuSecondary} onClick={() => navigate('/')}>
-            ← Adicionar mais produtos ao carrinho
+            <span>←</span> Adicionar mais produtos ao carrinho
           </button>
         </div>
       </form>
+
+      {/* ================= MODAL DE CONFIRMAÇÃO KATITA LANCHES ================= */}
+      {showSuccessModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContainer}>
+            <div className={styles.modalIcon}>🍔</div>
+            <h2 className={styles.modalTitle}>Pedido Enviado!</h2>
+            <p className={styles.modalDescription}>
+              Seu pedido já foi enviado para a produção!
+            </p>
+            <div className={styles.modalBadge}>
+              ✨ OBRIGADA PELA PREFERÊNCIA! ✨
+            </div>
+            <button
+              type="button"
+              className={styles.modalButton}
+              onClick={() => {
+                setShowSuccessModal(false);
+                navigate('/'); // Redirecionamento seguro acionado ao fechar
+              }}
+            >
+              Entendido!
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

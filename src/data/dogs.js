@@ -5,7 +5,7 @@ export const dogs = [
   { 
     id: "d1", 
     name: "Dog Especial", 
-    price: 16.00, 
+    price: 18.00, 
     description: "2 salsichas, bacon, vinagrete, purê de batata, alface e batata palha", 
     selo: "lanches", 
     image: imgDog 
@@ -13,7 +13,7 @@ export const dogs = [
   { 
     id: "d2", 
     name: "Dog Simples", 
-    price: 10.00, 
+    price: 12.00, 
     description: "1 salsicha, vinagrete, purê e batata palha", 
     selo: "lanches", 
     image: imgDog 
@@ -29,7 +29,7 @@ export const dogs = [
   { 
     id: "d4", 
     name: "Dog Katita", 
-    price: 19.00, 
+    price: 20.00, 
     description: "2 salsichas, queijo, vinagrete, catupiry, ovo, alface e batata palha", 
     selo: "lanches", 
     image: imgDog 
@@ -37,7 +37,7 @@ export const dogs = [
   { 
     id: "d5", 
     name: "Dog Especial + Calabresa", 
-    price: 20.00, 
+    price: 23.00, 
     description: "2 salsichas, bacon, vinagrete, purê de batata, alface, batata palha e calabresa", 
     selo: "lanches", 
     image: imgDog 
@@ -45,7 +45,7 @@ export const dogs = [
   { 
     id: "d6", 
     name: "Dog da Casa", 
-    price: 22.00, 
+    price: 14.00, 
     description: "2 salsichas, purê de batata, queijo, batata palha, cheddar, bacon e alface americano", 
     selo: "lanches", 
     image: imgDog 

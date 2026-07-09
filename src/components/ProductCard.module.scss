@@ -114,3 +114,25 @@
     height: 72px;
   }
 }
+
+.cardContainer {
+  /* ... (Mantenha todos os estilos que você já tem no cardContainer) ... */
+
+  // 👇 ADICIONE ESTAS 3 LINHAS
+  opacity: 0; // O card começa invisível
+  animation: productCascadeEntrance 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--cascade-delay, 0s); // Puxa o tempo gerado no JSX
+}
+
+
+// 👇 ADICIONE O KEYFRAMES NO FINAL DO ARQUIVO
+@keyframes productCascadeEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px); // Começa mais para baixo
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); // Sobe para a posição original
+  }
+}

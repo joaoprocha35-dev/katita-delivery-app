@@ -5,15 +5,15 @@ export const frangos = [
   { 
     id: "f1", 
     name: "X-Frango", 
-    price: 20.00, 
-    description: "Frango grelhado, queijo, catupiry e milho", 
+    price: 22.00, 
+    description: "Frango grelhado, queijo, catupiry e salada", 
     selo: "lanches", 
     image: imgFrango 
   },
   { 
     id: "f2", 
     name: "X-Frango Bacon", 
-    price: 22.00, 
+    price: 25.00, 
     description: "Frango grelhado, queijo, catupiry, milho e bacon", 
     selo: "lanches", 
     image: imgFrango 

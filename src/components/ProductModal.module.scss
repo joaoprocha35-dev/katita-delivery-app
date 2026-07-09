@@ -2,20 +2,23 @@
 @use "../styles/variables" as *;
 @use "../styles/mixins" as *;
 
+$yellow-katita: #ffca28; 
+
 .modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
   z-index: 1060;
   display: flex;
   justify-content: center;
-  align-items: flex-end; // Por padrão, sobe de baixo no mobile estilo app
+  align-items: flex-end; // Bottom sheet no mobile
+  padding: 0; 
 
   @media (min-width: 576px) {
-    align-items: center; // Centraliza na tela em computadores/tablets
+    align-items: center; 
     padding: 1.5rem;
   }
 }
@@ -24,52 +27,81 @@
   width: 100%;
   max-width: 550px;
   background: #ffffff;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 4px solid $yellow-katita;
+  border-left: 4px solid $yellow-katita;
+  border-right: 4px solid $yellow-katita;
+  border-bottom: none; 
+  
   max-height: 92vh;
   display: flex;
   flex-direction: column;
   animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
 
   @media (min-width: 576px) {
-    border-radius: 16px; // Arredonda os 4 cantos em telas maiores
+    border-radius: 24px; 
+    border-bottom: 4px solid $yellow-katita; 
     max-height: 85vh;
   }
 }
 
 .modalHeader {
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 1rem; 
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #f1f3f5;
+
+  @media (min-width: 576px) {
+    padding: 1.25rem 1.5rem;
+  }
 }
 
 .modalTitle {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem; 
   font-weight: 700;
-  color: $body-color;
+  color: $pink-katita;
   margin: 0;
+  line-height: 1.2;
+  word-break: break-word; 
+
+  @media (min-width: 576px) {
+    font-size: 1.35rem;
+  }
 }
 
 .closeButton {
   font-size: 1.25rem;
   color: #a0aec0;
   cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  margin: -0.5rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
   @include smooth-transition;
+  
   &:hover {
     color: $pink-katita;
+    transform: scale(1.1);
   }
 }
 
 .modalBody {
-  padding: 1.5rem;
+  padding: 1rem;
   overflow-y: auto;
   flex: 1;
   
-  // Customização sutil da barra de rolagem interna
+  @media (min-width: 576px) {
+    padding: 1.5rem;
+  }
+  
   &::-webkit-scrollbar {
     width: 5px;
   }
@@ -98,6 +130,7 @@
   opacity: 0.7;
 }
 
+// --- AJUSTES NOS ADICIONAIS ---
 .addonsTitle {
   font-family: 'Poppins', sans-serif;
   font-size: 1.05rem;
@@ -122,7 +155,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.85rem 1rem;
+  padding: 0.85rem;
   border: 1px solid #e2e8f0;
   border-radius: $border-radius-sm;
   cursor: pointer;
@@ -144,61 +177,175 @@
   }
 }
 
+.addonInputGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1; 
+}
+
+.radioInput, .checkboxInput {
+  margin: 0;
+  cursor: pointer;
+  min-width: 16px;
+}
+
 .addonName {
   font-size: 0.9rem;
   color: $body-color;
+  word-break: break-word;
+  line-height: 1.2;
 }
 
 .addonPrice {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #4a5568;
+  white-space: nowrap; 
+  margin-left: 0.5rem;
 }
 
-// --- FOOTER TOTALMENTE RESPONSIVO ---
+// --- AJUSTES NO TAMANHO DO SHAKE ---
+.sizeGrid {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.sizeButton {
+  flex: 1;
+  min-width: 80px;
+  padding: 0.75rem 0.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+
+  @media (min-width: 480px) {
+    min-width: 100px;
+    padding: 12px 8px;
+  }
+}
+
+.sizeButtonActive {
+  border: 2px solid #22d3ee;
+  background: #ecfeff;
+  color: #0891b2;
+}
+
+.sizePrice {
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+// --- FOOTER 100% RESPONSIVO ---
 .modalFooter {
-  padding: 1.25rem 1.5rem;
+  padding: 1rem;
   border-top: 1px solid #f1f3f5;
   display: flex;
-  flex-direction: column; // Empilha no mobile
+  flex-direction: column; 
   gap: 1rem;
   align-items: center;
   background: #ffffff;
   
-  // Padding de segurança para iPhones e celulares com barra virtual de navegação
-  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); 
+  // Respeita a barra de gestos do iPhone
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); 
 
-  @media (min-width: 480px) {
-    flex-direction: row; // Lado a lado em telas maiores
+  @media (min-width: 576px) {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+// BOTÃO DE VOLTAR ESTILIZADO EM ROSA
+.backToMenuButton {
+  background: transparent;
+  border: 2px solid $pink-katita; 
+  color: $pink-katita;
+  border-radius: 50px;
+  padding: 0.6rem 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%; // Ocupa toda a largura no mobile
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include smooth-transition;
+
+  @media (min-width: 576px) {
+    width: auto;
+  }
+
+  &:hover {
+    background: $pink-katita;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba($pink-katita, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.actionContainer {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  flex-direction: column; 
+
+  @media (min-width: 380px) {
+    flex-direction: row; 
+    align-items: center;
+  }
+
+  @media (min-width: 576px) {
+    width: auto;
+    gap: 1rem;
   }
 }
 
 .quantityContainer {
   display: flex;
   align-items: center;
-  border: 1px solid #cbd5e1;
+  border: 2px solid #e2e8f0; 
   border-radius: 50px;
-  padding: 4px;
-  width: 100%; // Ocupa toda a largura no mobile
+  padding: 2px;
   justify-content: space-between;
+  width: 100%; 
 
-  @media (min-width: 480px) {
-    width: auto; // Volta ao tamanho normal em telas maiores
+  @media (min-width: 380px) {
+    width: auto; 
   }
 }
 
 .qtyButton {
-  width: 38px; // Ligeiramente maior para facilitar o clique no celular
-  height: 38px;
+  width: 36px; 
+  height: 36px;
   border-radius: 50%;
   color: #4a5568;
   cursor: pointer;
-  @include flex-center;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   @include smooth-transition;
 
   &:hover:not(:disabled) {
-    background: #f1f3f5;
-    color: $pink-katita;
+    background: rgba($cyan-katita, 0.1);
+    color: $cyan-katita;
   }
   &:disabled {
     opacity: 0.3;
@@ -209,36 +356,45 @@
 .qtyValue {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
-  min-width: 40px;
+  min-width: 36px;
   text-align: center;
   font-size: 1rem;
 }
 
 .submitButton {
-  width: 100%; // Ocupa largura total no mobile para clique perfeito
-  height: 48px; // Altura confortável para o polegar
-  background: $pink-katita;
+  flex: 1; 
+  height: 48px; 
+  background: $cyan-katita; 
   color: #ffffff;
-  border-radius: 50px;
-  padding: 0 1.5rem;
+  border: none;
+  border-radius: 50px; 
+  padding: 0 1.25rem;
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 14px rgba($pink-katita, 0.2);
+  box-shadow: 0 6px 16px rgba($cyan-katita, 0.35); 
   cursor: pointer;
+  width: 100%;
   @include smooth-transition;
 
+  @media (min-width: 576px) {
+    width: auto;
+    padding: 0 1.5rem;
+    font-size: 1.05rem;
+  }
+
   &:hover {
-    background: color.adjust($pink-katita, $lightness: -5%);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba($pink-katita, 0.3);
+    background: color.adjust($cyan-katita, $lightness: -5%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($cyan-katita, 0.45);
   }
   
   &:active {
     transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba($cyan-katita, 0.3);
   }
 }
 

@@ -1,6 +1,7 @@
 import styles from './ProductCard.module.scss';
 
-function ProductCard({ product, onSelect }) {
+// 👇 Adicionado o "index = 0" nas props
+function ProductCard({ product, onSelect, index = 0 }) {
   const formatarPreco = (valor) => {
     return valor.toLocaleString('pt-BR', {
       style: 'currency',
@@ -9,7 +10,12 @@ function ProductCard({ product, onSelect }) {
   };
 
   return (
-    <div className={styles.cardContainer} onClick={() => onSelect(product)}>
+    <div 
+      className={styles.cardContainer} 
+      onClick={() => onSelect(product)}
+      // 👇 Define o atraso em cascata multiplicando o index
+      style={{ '--cascade-delay': `${index * 0.08}s` }} 
+    >
       <div className={styles.cardContent}>
         <div className={styles.imageWrapper}>
           <img 

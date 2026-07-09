@@ -1,7 +1,6 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
-import { FaFire } from 'react-icons/fa';
 
 // Importação das imagens locais da sua pasta assets/images
 import imgBurgers from '../assets/images/lanche.jpg';
@@ -28,7 +27,8 @@ function MostPopular({ onSelectProduct }) {
   return (
     <section className={styles.popularContainer}>
       <h2 className={styles.sectionTitle}>
-        <FaFire className={styles.fireIcon} /> Mais Pedidos da Semana
+        {/* Envolvendo o texto em um span para aplicar a animação dupla */}
+        <span className={styles.animatedTitleText}>Mais Pedidos da Semana</span>
       </h2>
       
       <Swiper
@@ -38,18 +38,22 @@ function MostPopular({ onSelectProduct }) {
         loop={true}
         freeMode={{
           enabled: true,
-          momentum: false,
+          momentum: true, // Retornado para naturalidade ao arrastar com o dedo
         }}
         autoplay={{
-          delay: 0,
+          delay: 2500, // Aguarda exatos 4 segundos quando a tela para
           disableOnInteraction: false,
           pauseOnMouseEnter: true
         }}
-        speed={4500} // Movimento contínuo hiper-suave
+        speed={800} // Velocidade ajustada para uma transição suave
         className={styles.swiperContainer}
       >
-        {POPULAR_ITEMS.map((item) => (
-          <SwiperSlide key={item.id} className={styles.swiperSlideItem}>
+        {POPULAR_ITEMS.map((item, index) => (
+          <SwiperSlide 
+            key={item.id} 
+            className={styles.swiperSlideItem}
+            style={{ '--cascade-delay': `${index * 0.15}s` }} // Delay dinâmico para a cascata
+          >
             <div 
               className={styles.popularCard}
               onClick={() => onSelectProduct(item)}

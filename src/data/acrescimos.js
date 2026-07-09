@@ -6,7 +6,7 @@ export const acrescimos = [
   { id: "pr", name: "Presunto", price: 4.00 },
   { id: "af", name: "Alface", price: 3.50 },
   { id: "bp", name: "Batata Palha", price: 3.00 },
-  { id: "cr", name: "Carne", price: 8.00 },
+  { id: "cr", name: "Carne", price: 6.00 },
   { id: "ch", name: "Cheddar", price: 5.00 },
   { id: "cl", name: "Calabresa", price: 5.00 },
   { id: "cb", name: "Cebola", price: 3.00 },
