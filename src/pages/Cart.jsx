@@ -46,7 +46,7 @@ function Cart() {
     localStorage.setItem('katita_form_data', JSON.stringify(formData));
   }, [formData]);
 
-  const WHATSAPP_NUMBER = "5514998813787"; // Establishamento WhatsApp
+  const WHATSAPP_NUMBER = "5514991477471"; // Establishamento WhatsApp
   const DELIVERY_FEE = deliveryType === 'delivery' ? 7.00 : 0.00;
   const totalGeneral = cartSubtotal + DELIVERY_FEE;
 
@@ -198,6 +198,7 @@ function Cart() {
           <div className={styles.formGroup}>
             <label htmlFor="phone">Seu Celular / WhatsApp *</label>
             <input type="tel" id="phone" name="phone" className="form-control" required value={formData.phone} onChange={handleInputChange} placeholder="Ex: (14) 99999-9999" />
+            <span className={styles.helperText}>* Necessário para enviarmos a confirmação do pedido.</span>
           </div>
 
           {deliveryType === 'delivery' && (

@@ -216,6 +216,7 @@
     font-weight: 600;
     color: #4a5568;
     margin-bottom: 0.4rem;
+    display: block; // Garante alinhamento correto
   }
 
   input, select, textarea {
@@ -228,6 +229,15 @@
       border-color: $cyan-katita;
       box-shadow: 0 0 0 3px rgba($cyan-katita, 0.15);
     }
+  }
+  
+  // 👇 NOVO: Estilo para a mensagem de aviso do número de telefone
+  .helperText {
+    display: block;
+    font-size: 0.75rem;
+    color: #ff3377; // Cor Rosa Katita para chamar atenção discreta
+    margin-top: 0.3rem;
+    font-weight: 500;
   }
 }
 
@@ -263,6 +273,7 @@
     }
   }
 }
+
 // O grande botão de submissão que dispara o pedido para o WhatsApp
 .submitOrderBtn {
   width: 100%;
